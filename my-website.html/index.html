@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>larper.ai | Build Reality with AI</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --bg-soft: #161922;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #a78bfa;
+        --accent-alt: #9aa4ff;
+        --accent-soft: rgba(167, 139, 250, 0.14);
+        --card: rgba(255, 255, 255, 0.022);
+        --line: rgba(229, 231, 235, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Space Mono", "OCR A Std", "Courier New", monospace;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.5;
+        background-image: radial-gradient(circle at 18% 18%, rgba(154, 164, 255, 0.1), transparent 36%),
+          radial-gradient(circle at 82% 12%, rgba(167, 139, 250, 0.08), transparent 36%),
+          linear-gradient(125deg, #0d1015, #121620 46%, #0e1118);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 42px 42px;
+        opacity: 0.12;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        background: linear-gradient(transparent 0%, rgba(154, 164, 255, 0.045) 45%, transparent 100%);
+        animation: scan 14s linear infinite;
+        mix-blend-mode: screen;
+        opacity: 0.5;
+      }
+
+      @keyframes scan {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(100%);
+        }
+      }
+
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+        position: relative;
+        z-index: 3;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(8px);
+        background: rgba(15, 17, 21, 0.72);
+        border-bottom: 1px solid rgba(229, 231, 235, 0.08);
+      }
+
+      .nav-inner {
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--accent);
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+      }
+
+      .hero-glow {
+        position: absolute;
+        right: -120px;
+        top: 20%;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, var(--accent-soft), transparent 72%);
+        filter: blur(18px);
+        z-index: 0;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+
+      .flicker {
+        animation: flicker 12s infinite;
+      }
+
+      @keyframes flicker {
+        0%,
+        18%,
+        22%,
+        62%,
+        64%,
+        100% {
+          opacity: 1;
+          text-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
+        }
+        20%,
+        63% {
+          opacity: 0.985;
+          text-shadow: none;
+        }
+      }
+
+      .tagline-wrap {
+        margin-top: 0.75rem;
+        min-height: 1.8rem;
+        color: var(--accent);
+        font-size: clamp(0.95rem, 2vw, 1.15rem);
+        letter-spacing: 0.04em;
+      }
+
+      .subtext {
+        margin-top: 1.3rem;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+      }
+
+      .btn {
+        margin-top: 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.4rem;
+        border-radius: 10px;
+        border: 1px solid rgba(167, 139, 250, 0.34);
+        color: var(--text);
+        background: linear-gradient(120deg, rgba(167, 139, 250, 0.17), rgba(154, 164, 255, 0.12));
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: rgba(167, 139, 250, 0.62);
+        box-shadow: 0 0 22px rgba(154, 164, 255, 0.14);
+        filter: brightness(1.03);
+      }
+
+      .section-title {
+        margin: 0 0 1.5rem 0;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+        padding: 1.2rem;
+        border-radius: 12px;
+        transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(154, 164, 255, 0.32);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.016));
+      }
+
+      .card h3 {
+        margin-top: 0;
+        margin-bottom: 0.6rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.9rem;
+      }
+
+      .step {
+        padding: 1.1rem;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .step span {
+        display: inline-block;
+        color: var(--accent);
+        font-size: 0.85rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .vision {
+        text-align: center;
+        padding: 3.5rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(167, 139, 250, 0.05));
+      }
+
+      .vision strong {
+        display: block;
+        font-size: clamp(1.2rem, 2.8vw, 2.15rem);
+        margin-bottom: 0.65rem;
+      }
+
+      .vision p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .cta {
+        border: 1px solid rgba(167, 139, 250, 0.28);
+        border-radius: 16px;
+        padding: clamp(1.4rem, 4vw, 2.5rem);
+        text-align: center;
+        background: radial-gradient(circle at center, rgba(154, 164, 255, 0.14), rgba(255, 255, 255, 0.015) 62%);
+        box-shadow: 0 0 28px rgba(154, 164, 255, 0.1);
+      }
+
+      .cta h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: clamp(1.35rem, 3.2vw, 2.25rem);
+      }
+
+      footer {
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(8, 10, 14, 0.62);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .early-access-modal {
+        width: min(100%, 400px);
+        border-radius: 14px;
+        border: 1px solid rgba(167, 139, 250, 0.24);
+        background: linear-gradient(160deg, #181c26, #141821);
+        box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(154, 164, 255, 0.08);
+        padding: 1.25rem 1.25rem 1.1rem;
+        transform: translateY(8px) scale(0.985);
+        transition: transform 0.25s ease, opacity 0.25s ease;
+        opacity: 0;
+      }
+
+      .modal-overlay.active .early-access-modal {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-top {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .modal-close {
+        border: 1px solid rgba(229, 231, 235, 0.2);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+        border-radius: 8px;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .modal-close:hover {
+        color: var(--text);
+        border-color: rgba(167, 139, 250, 0.45);
+        background: rgba(167, 139, 250, 0.08);
+      }
+
+      .modal-title {
+        margin: 0.3rem 0 0.55rem;
+        font-size: 1.5rem;
+      }
+
+      .modal-copy {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .early-access-form {
+        display: grid;
+        gap: 0.72rem;
+      }
+
+      .input-wrap {
+        display: grid;
+        gap: 0.38rem;
+      }
+
+      .email-input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(229, 231, 235, 0.18);
+        background: rgba(10, 12, 16, 0.7);
+        color: var(--text);
+        padding: 0.78rem 0.86rem;
+        font: inherit;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .email-input::placeholder {
+        color: #8d96a7;
+      }
+
+      .email-input:focus {
+        outline: none;
+        border-color: rgba(167, 139, 250, 0.58);
+        box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+      }
+
+      .input-error {
+        min-height: 1em;
+        color: #c7cbe2;
+        font-size: 0.8rem;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .input-error.visible {
+        opacity: 1;
+      }
+
+      .form-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+
+      .modal-state {
+        transition: opacity 0.2s ease;
+      }
+
+      .modal-state.hidden {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .cards,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: 80vh;
+        }
+
+        .footer-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">larper.ai</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="eyebrow fade-in">larper.ai // AI-first systems</div>
+        <h1 class="flicker fade-in">Build Reality with AI</h1>
+        <div class="tagline-wrap fade-in">
+          <span id="rotating-tagline">Autonomous intelligence, deployed.</span>
+        </div>
+        <p class="subtext fade-in">
+          larper.ai designs and deploys intelligent systems, autonomous agents, and AI-driven tools.
+        </p>
+        <a href="#" class="btn fade-in" data-cta-open>Get Early Access</a>
+      </div>
+    </section>
+
+    <section id="what-we-do">
+      <div class="container">
+        <h2 class="section-title fade-in">What We Do</h2>
+        <div class="cards">
+          <article class="card fade-in">
+            <h3>AI Agents</h3>
+            <p>Autonomous systems that think, act, and execute tasks.</p>
+          </article>
+          <article class="card fade-in">
+            <h3>Automation Systems</h3>
+            <p>End-to-end workflows powered by AI.</p>
+          </article>
+          <article class="card fade-in">
+            <h3>Custom AI Tools</h3>
+            <p>Purpose-built intelligence for real-world use cases.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2 class="section-title fade-in">How It Works</h2>
+        <div class="steps">
+          <div class="step fade-in">
+            <span>01</span>
+            <strong>Define the system</strong>
+          </div>
+          <div class="step fade-in">
+            <span>02</span>
+            <strong>Build the intelligence</strong>
+          </div>
+          <div class="step fade-in">
+            <span>03</span>
+            <strong>Deploy and scale</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="container">
+        <div class="vision fade-in">
+          <strong>We are building the interface between humans and intelligent systems.</strong>
+          <p>The future is not software. It is systems that think.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <div class="cta fade-in">
+          <h2>Start building with larper.ai</h2>
+          <a class="btn" href="#" data-cta-open>Start Building</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-row">
+        <span>© 2026 larper.ai</span>
+        <div class="footer-links">
+          <a href="#">Docs</a>
+          <a href="#">X</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-overlay" id="early-access-modal" aria-hidden="true">
+      <div class="early-access-modal" role="dialog" aria-modal="true" aria-labelledby="early-access-title">
+        <div class="modal-top">
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close dialog">✕</button>
+        </div>
+
+        <div class="modal-state" id="modal-form-state">
+          <h3 class="modal-title" id="early-access-title">Get Early Access</h3>
+          <p class="modal-copy">Drop your email and we’ll let you know what we’re building.</p>
+          <form class="early-access-form" id="early-access-form" novalidate>
+            <div class="input-wrap">
+              <input
+                class="email-input"
+                id="early-access-email"
+                name="email"
+                type="email"
+                placeholder="you@domain.com"
+                autocomplete="email"
+                required
+              />
+              <span class="input-error" id="email-error" aria-live="polite">Enter a valid email</span>
+            </div>
+            <button class="btn" type="submit">Request Access</button>
+            <p class="form-note">No spam. Just updates.</p>
+          </form>
+        </div>
+
+        <div class="modal-state hidden" id="modal-success-state">
+          <h3 class="modal-title">You're in</h3>
+          <p class="modal-copy">We appreciate your curiosity.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Script loaded");
+
+        // Rotating hero taglines.
+        const taglines = [
+          "Autonomous intelligence, deployed.",
+          "From prompts to production systems.",
+          "Designing agents for real-world execution."
+        ];
+
+        const taglineEl = document.getElementById("rotating-tagline");
+        let taglineIndex = 0;
+
+        setInterval(() => {
+          taglineIndex = (taglineIndex + 1) % taglines.length;
+          taglineEl.style.opacity = "0";
+          setTimeout(() => {
+            taglineEl.textContent = taglines[taglineIndex];
+            taglineEl.style.opacity = "1";
+          }, 200);
+        }, 3200);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+
+        document.querySelectorAll(".fade-in").forEach((element) => observer.observe(element));
+
+        // Early access modal behavior.
+        const modalOverlay = document.getElementById("early-access-modal");
+        const modalClose = document.getElementById("modal-close");
+        const ctaTriggers = document.querySelectorAll("[data-cta-open]");
+        const earlyAccessForm = document.getElementById("early-access-form");
+        const emailInput = document.getElementById("early-access-email");
+        const emailError = document.getElementById("email-error");
+        const formState = document.getElementById("modal-form-state");
+        const successState = document.getElementById("modal-success-state");
+        const successCopy = successState.querySelector(".modal-copy");
+        const submitButton = earlyAccessForm.querySelector('button[type="submit"], input[type="submit"]');
+        let lastFocusedElement = null;
+        const EARLY_ACCESS_STORAGE_KEY = "earlyAccessEmail";
+        const EARLY_ACCESS_SUBMITTED_KEY = "earlyAccessSubmitted";
+        let hasSubmitted = localStorage.getItem(EARLY_ACCESS_SUBMITTED_KEY) === "true";
+
+        function showSuccessState() {
+          formState.classList.add("hidden");
+          successState.classList.remove("hidden");
+          successState.style.opacity = "1";
+          if (submitButton) submitButton.disabled = true;
+        }
+
+        function showFormState() {
+          formState.classList.remove("hidden");
+          successState.classList.add("hidden");
+          formState.style.opacity = "1";
+          if (submitButton) submitButton.disabled = false;
+        }
+
+        function resetModalState() {
+          if (hasSubmitted) {
+            showSuccessState();
+            emailError.classList.remove("visible");
+            return;
+          }
+
+          showFormState();
+          earlyAccessForm.reset();
+          const storedEmail = localStorage.getItem(EARLY_ACCESS_STORAGE_KEY);
+          if (storedEmail) {
+            emailInput.value = storedEmail;
+          }
+          emailError.classList.remove("visible");
+        }
+
+        function openModal(triggerElement) {
+          lastFocusedElement = triggerElement || document.activeElement;
+          resetModalState();
+          modalOverlay.classList.add("active");
+          modalOverlay.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          setTimeout(() => {
+            if (hasSubmitted) {
+              modalClose.focus();
+            } else {
+              emailInput.focus();
+            }
+          }, 40);
+        }
+
+        function closeModal() {
+          if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+          }
+          modalOverlay.classList.remove("active");
+          modalOverlay.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+        }
+
+        function isValidEmail(value) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        ctaTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", (event) => {
+            event.preventDefault();
+            openModal(trigger);
+          });
+        });
+
+        modalClose.addEventListener("click", closeModal);
+
+        modalOverlay.addEventListener("click", (event) => {
+          if (event.target === modalOverlay) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && modalOverlay.classList.contains("active")) {
+            closeModal();
+          }
+        });
+
+        // Attach submit handlers to every form and safely resolve email input per-form.
+        document.querySelectorAll("form").forEach((form) => {
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const formEmailInput = form.querySelector('input[type="email"], input[name="email"]');
+            const email = formEmailInput ? formEmailInput.value.trim() : "";
+
+            if (form === earlyAccessForm) {
+              if (hasSubmitted || (submitButton && submitButton.disabled)) {
+                return;
+              }
+
+              if (submitButton) {
+                submitButton.disabled = true;
+              }
+
+              if (!isValidEmail(email)) {
+                emailError.classList.add("visible");
+                if (formEmailInput) formEmailInput.focus();
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+
+              emailError.classList.remove("visible");
+              console.log("New early access:", email);
+              localStorage.setItem(EARLY_ACCESS_SUBMITTED_KEY, "true");
+              hasSubmitted = true;
+
+              formState.style.opacity = "0";
+              setTimeout(() => {
+                showSuccessState();
+                successState.style.opacity = "0";
+                requestAnimationFrame(() => {
+                  successState.style.opacity = "1";
+                });
+              }, 140);
+              return;
+            }
+
+            // Generic fallback for other forms, if added later.
+            console.log("New early access:", email);
+          });
+        });
+
+        emailInput.addEventListener("input", () => {
+          localStorage.setItem(EARLY_ACCESS_STORAGE_KEY, emailInput.value.trim());
+          if (emailError.classList.contains("visible")) {
+            emailError.classList.remove("visible");
+          }
+        });
+
+        // Pre-fill from storage when the page loads.
+        const savedEmail = localStorage.getItem(EARLY_ACCESS_STORAGE_KEY);
+        if (savedEmail) {
+          emailInput.value = savedEmail;
+        }
+
+        if (successCopy) {
+          successCopy.textContent = "You're in. We'll be in touch.";
+        }
+
+        if (hasSubmitted) {
+          showSuccessState();
+        }
+      });
+    </script>
+  </body>
+</html>
